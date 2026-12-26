@@ -18,10 +18,14 @@ npm start
 
 ## Deploy
 
-Deploy this project to any Node.js host that supports WebSockets. The app uses:
-- Express for the web server
+Deploy this project to any Node.js or container host that supports WebSockets (static hosts like GitHub Pages cannot run `server.js` or WebSocket rooms). The app uses:
+- Express for the web server (with a `/health` check endpoint)
 - WebSocket (`ws`) for real-time synchronization
 - In-memory rooms for the prototype
+
+Ready-to-use configs included:
+- **Render:** Connect this repository on Render as a Blueprint — [render.yaml](./render.yaml) configures the build, start command, and `/health` check automatically.
+- **Docker (Railway, Fly.io, etc.):** Build and run using the included [Dockerfile](./Dockerfile) (`docker build -t lost-island-escape . && docker run -p 3000:3000 lost-island-escape`).
 
 For production scale, replace the in-memory `rooms` map with Redis (or another shared state store) and add persistent room/session management.
 
