@@ -12,16 +12,17 @@ const wss = new WebSocketServer({ server });
 const rooms = new Map();
 
 app.use(express.static(path.join(__dirname, "public")));
+app.get("/health", (_, res) => res.json({ status: "ok", rooms: rooms.size }));
 app.get("/{*splat}", (_, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 const puzzles = [
   {
     id: "compass",
     title: "The Stone Compass",
-    text: "Four carved arrows surround a stone dial. The inscription says: NORTH, EAST, SOUTH, WEST. A second inscription reads: “Turn twice north, once east, twice south. Enter the number of turns as a four-digit code.”",
+    text: "Four carved arrows surround a stone dial. The inscription says: NORTH, EAST, SOUTH, WEST. A second inscription reads: “Turn twice north, once east, twice south, twice west. Enter the number of turns as a four-digit code.”",
     answer: "2122",
     success: "The dial clicks. A hidden panel opens and reveals a brass key.",
-    hint: "Count the turns in the order given: north, east, south."
+    hint: "Count the turns in the order given: north, east, south, west."
   },
   {
     id: "totems",
